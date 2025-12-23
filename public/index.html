@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deutsch Flow | Video Trainer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Deutsch Flow</div>
+      <div class="badge">Aprende alemán con video + práctica inteligente</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Subtítulos, vocabulario y práctica en un solo lugar</h1>
+          <p>
+            Pega un enlace de YouTube o de cualquier plataforma que permita incrustar su
+            video. Generaremos un reproductor con subtítulos inteligentes, tarjetas de
+            vocabulario y ejercicios interactivos.
+          </p>
+          <form id="video-form" class="video-form">
+            <label for="video-url">Enlace del video</label>
+            <div class="input-row">
+              <input
+                id="video-url"
+                name="video-url"
+                type="url"
+                placeholder="https://www.youtube.com/watch?v=..."
+                required
+              />
+              <button type="submit">Cargar video</button>
+            </div>
+            <small class="hint">Se admite YouTube (watch, share o embed) y enlaces ya embebibles.</small>
+          </form>
+          <div class="pill-grid">
+            <span class="pill">📝 Subtítulos bilingües</span>
+            <span class="pill">🎧 Escucha nativa (voz sintetizada)</span>
+            <span class="pill">🃏 Flashcards y quizzes</span>
+            <span class="pill">📒 Notas de vocabulario personalizadas</span>
+          </div>
+        </div>
+        <div class="player-card">
+          <div class="player-header">
+            <div>
+              <p class="eyebrow">Video activo</p>
+              <h3 id="video-title">Frases cotidianas en alemán</h3>
+            </div>
+            <span class="tag">B1</span>
+          </div>
+          <div class="player-wrapper">
+            <iframe
+              id="video-frame"
+              src="https://www.youtube.com/embed/_6M7lAzT2qM"
+              title="Reproductor de video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="player-actions">
+            <button id="bookmark-btn" class="ghost">⭐ Guardar para más tarde</button>
+            <button id="reset-btn" class="ghost">Reiniciar sesión</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid two-columns">
+        <div class="card">
+          <header>
+            <div>
+              <p class="eyebrow">Subtítulos inteligentes</p>
+              <h2>Haz clic para ver traducción y pronunciación</h2>
+            </div>
+            <button id="speak-all" class="ghost">🔊 Reproducir todo</button>
+          </header>
+          <div id="subtitle-list" class="subtitle-list"></div>
+        </div>
+
+        <div class="card">
+          <header>
+            <div>
+              <p class="eyebrow">Vocabulario clave</p>
+              <h2>Tarjetas bilingües + audio</h2>
+            </div>
+            <button id="shuffle-btn" class="ghost">🔀 Mezclar</button>
+          </header>
+          <div id="vocab-list" class="vocab-list"></div>
+          <form id="vocab-form" class="inline-form">
+            <input id="word-de" placeholder="Palabra en alemán" required />
+            <input id="word-es" placeholder="Traducción" required />
+            <button type="submit">Agregar</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="grid two-columns">
+        <div class="card">
+          <header>
+            <div>
+              <p class="eyebrow">Quiz rápido</p>
+              <h2>Comprueba tu comprensión</h2>
+            </div>
+            <button id="new-question" class="ghost">➕ Nueva pregunta</button>
+          </header>
+          <div id="quiz-area" class="quiz"></div>
+        </div>
+
+        <div class="card">
+          <header>
+            <div>
+              <p class="eyebrow">Notas</p>
+              <h2>Guarda ejemplos y observaciones</h2>
+            </div>
+          </header>
+          <textarea
+            id="notes"
+            rows="8"
+            placeholder="Apunta patrones gramaticales, palabras nuevas o frases que quieras practicar"
+          ></textarea>
+          <div class="note-actions">
+            <button id="download-notes" class="ghost">⬇️ Exportar notas</button>
+            <span id="save-status" class="status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Inspirado en experiencias tipo LingoPie: mezcla video, repetición espaciada y práctica
+        inmediata para acelerar tu alemán.
+      </p>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,7 +1,10 @@
 {
-  "name": "node-starter",
-  "version": "0.0.0",
+  "name": "deutsch-flow",
+  "version": "1.0.0",
+  "description": "Mini app estilo LingoPie para practicar alemán con videos y ejercicios.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  }
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "MIT"
 }
