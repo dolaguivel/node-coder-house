@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCR + Vocabulario + Comprensión</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Generador de tarjetas y preguntas desde pantallazos</h1>
+      <p class="subtitle">
+        Sube una imagen, extrae texto automáticamente, detecta palabras académicas y crea preguntas de comprensión.
+      </p>
+
+      <section class="uploader">
+        <label for="imageInput">1) Cargar pantallazo</label>
+        <input id="imageInput" type="file" accept="image/*" />
+        <button id="ocrButton">Transcribir imagen (OCR)</button>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="text-panel">
+        <label for="ocrText">2) Texto extraído / editable</label>
+        <textarea id="ocrText" rows="10" placeholder="Aquí aparecerá el texto o puedes pegarlo manualmente..."></textarea>
+        <div class="action-row">
+          <button id="analyzeButton">Crear tarjetas de vocabulario</button>
+          <button id="questionsButton">Generar preguntas de comprensión</button>
+        </div>
+      </section>
+
+      <section class="tabs">
+        <button class="tab active" data-tab="cards">Tarjetas de vocabulario</button>
+        <button class="tab" data-tab="questions">Preguntas de comprensión</button>
+      </section>
+
+      <section id="cards" class="tab-content active">
+        <div id="cardsGrid" class="cards-grid"></div>
+      </section>
+
+      <section id="questions" class="tab-content">
+        <div id="questionsList" class="questions-list"></div>
+      </section>
+    </main>
+  </body>
+</html>
